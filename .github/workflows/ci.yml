@@ -38,7 +38,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install build & test dependencies
-        run: python -m pip install --upgrade pip "Cython>=3.0.0" "setuptools>=67" "wheel>=0.40" "pytest>=7.4"
+        run: python -m pip install --upgrade pip "Cython>=3.0.0" "setuptools>=77.0.0" "pytest>=7.4"
       - name: Verify Cython-to-C++ transpilation
         run: cython --cplus -3 -Werror -I src src/pyrfc/_cyrfc.pyx -o "$RUNNER_TEMP/_cyrfc.cpp"
       - name: Generate package metadata
