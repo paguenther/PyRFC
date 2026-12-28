@@ -24,8 +24,6 @@ Asynchronous, non-blocking [SAP NetWeaver RFC SDK](https://support.sap.com/en/pr
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/pyrfc)](https://pypi.org/project/pyrfc/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/charliermarsh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![PyPI - Downloads](https://img.shields.io/pypi/dm/pyrfc)](https://pypistats.org/packages/pyrfc)
-[![REUSE status](https://api.reuse.software/badge/github.com/SAP/PyRFC)](https://api.reuse.software/info/github.com/SAP/PyRFC)
-[![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/4349/badge)](https://bestpractices.coreinfrastructure.org/projects/4349)
 
 - [Features](#features)
 - [Supported platforms](#supported-platforms)
@@ -42,7 +40,6 @@ Asynchronous, non-blocking [SAP NetWeaver RFC SDK](https://support.sap.com/en/pr
 - [SPJ articles](#spj-articles)
 - [How to obtain support](#how-to-obtain-support)
 - [Contributing](#contributing)
-- [Code of Conduct](#code-of-conduct)
 
 ## Features
 
@@ -264,7 +261,3 @@ This fork is provided **as-is** without official support or SLAs (upstream [`SAP
 
 Focused pull requests (bug fixes and small improvements with tests) are welcome on a best-effort review basis!
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local testing and submission details.
-
-## Code of Conduct
-
-See [Code of Conduct](./CODE_OF_CONDUCT.md)

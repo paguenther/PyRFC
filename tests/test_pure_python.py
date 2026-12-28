@@ -1,7 +1,3 @@
-# SPDX-FileCopyrightText: 2026 Andre Günther <andre.guenther01@sap.com>
-#
-# SPDX-License-Identifier: Apache-2.0
-
 import os
 import subprocess
 import sys
