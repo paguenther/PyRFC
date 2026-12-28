@@ -79,6 +79,9 @@ class RfcFieldType(Enum):
     RFCTYPE_TSECOND = RFCTYPE.RFCTYPE_TSECOND
     RFCTYPE_TMINUTE = RFCTYPE.RFCTYPE_TMINUTE
     RFCTYPE_CDAY = RFCTYPE.RFCTYPE_CDAY
+    RFCTYPE_BOX = RFCTYPE.RFCTYPE_BOX
+    RFCTYPE_GENERIC_BOX = RFCTYPE.RFCTYPE_GENERIC_BOX
+    RFCTYPE_BOOL = PYRFC_RFCTYPE_BOOL
 
 
 # bgRFC unit state
@@ -2386,6 +2389,27 @@ cdef RFC_FUNCTION_DESC_HANDLE fillFunctionDescription(func_desc):
 
     return funcDesc
 
+
+def _roundtrip_function_container(func_desc, values=None, unsigned config=0):
+    """Create a local RFC function container from FunctionDescription, fill values, and wrap."""
+    cdef RFC_ERROR_INFO errorInfo
+    cdef RFC_FUNCTION_DESC_HANDLE funcDesc = fillFunctionDescription(func_desc)
+    cdef RFC_FUNCTION_HANDLE funcCont = RfcCreateFunction(funcDesc, &errorInfo)
+    if not funcCont:
+        RfcDestroyFunctionDesc(funcDesc, NULL)
+        raise wrapError(&errorInfo)
+    try:
+        wrapped_desc = wrapFunctionDescription(funcDesc)
+        if values:
+            for name, value in values.iteritems():
+                functionContainerSet(funcDesc, funcCont, name, value, config)
+        wrapped_values = functionContainerGet(funcDesc, funcCont, <RFC_DIRECTION> 0, config)
+        return wrapped_desc, wrapped_values
+    finally:
+        RfcDestroyFunction(funcCont, NULL)
+        RfcDestroyFunctionDesc(funcDesc, NULL)
+
+
 cdef RFC_UNIT_IDENTIFIER fillUnitIdentifier(unit) except *:
     cdef RFC_UNIT_IDENTIFIER uIdentifier
     cdef SAP_UC* sapuc
@@ -2727,6 +2751,10 @@ cdef fillVariable(RFCTYPE typ, RFC_FUNCTION_HANDLE container, SAP_UC* cName, val
             if type(value) is not int:
                 raise TypeError('an integer required, received', value, 'of type', type(value))
             rc = RfcSetInt8(container, cName, value, &errorInfo)
+        elif typ == PYRFC_RFCTYPE_BOOL:
+            if type(value) is not bool:
+                raise TypeError('a boolean required, received', value, 'of type', type(value))
+            rc = pyrfc_set_bool(container, cName, <RFC_BOOL>(1 if value else 0), &errorInfo)
         elif typ == RFCTYPE_UTCLONG:
             if type(value) is not str:
                 raise TypeError('an string is required, received', value, 'of type', type(value))
@@ -3126,6 +3154,7 @@ cdef wrapVariable(
     cdef RFC_NUM* numValue
     cdef SAP_RAW* byteValue
     cdef RFC_FLOAT floatValue
+    cdef RFC_BOOL boolValue
     cdef RFC_INT intValue
     cdef RFC_INT1 int1Value
     cdef RFC_INT2 int2Value
@@ -3262,6 +3291,11 @@ cdef wrapVariable(
         if rc != RFC_OK:
             raise wrapError(&errorInfo)
         return int8Value
+    elif typ == PYRFC_RFCTYPE_BOOL:
+        rc = pyrfc_get_bool(container, cName, &boolValue, &errorInfo)
+        if rc != RFC_OK:
+            raise wrapError(&errorInfo)
+        return bool(boolValue)
     elif typ == RFCTYPE_UTCLONG:
         # rc = RfcGetStringLength(container, cName, &strLen, &errorInfo)
         strLen = 27  # is fixed

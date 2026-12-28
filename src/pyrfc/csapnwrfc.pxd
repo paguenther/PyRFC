@@ -70,6 +70,8 @@ cdef extern from "sapnwrfc.h":
         RFCTYPE_TSECOND         # time/second, 4-byte integer
         RFCTYPE_TMINUTE         # time/minute, 2-byte integer
         RFCTYPE_CDAY            # calendar day, 2-byte integer
+        RFCTYPE_BOX             # boxed structure, not supported by NW RFC lib
+        RFCTYPE_GENERIC_BOX     # boxed client dependent structure, not supported by NW RFC lib
 
     ctypedef enum RFC_RC:
         RFC_OK
@@ -481,3 +483,71 @@ cdef extern from "sapnwrfc.h":
     RFC_RC RfcLanguageIsoToSap (const SAP_UC *laiso, SAP_UC *lang, RFC_ERROR_INFO *errorInfo)
     RFC_RC RfcLanguageSapToIso (const SAP_UC *lang, SAP_UC *laiso, RFC_ERROR_INFO *errorInfo)
     RFC_RC RfcInstallAuthorizationCheckHandler (RFC_ON_AUTHORIZATION_CHECK onAuthorizationCheck, RFC_ERROR_INFO *errorInfo)
+
+cdef extern from *:
+    """
+    #ifdef PYRFC_SDK_HAS_BOOL
+    static const RFCTYPE PYRFC_RFCTYPE_BOOL = RFCTYPE_BOOL;
+    static inline RFC_RC pyrfc_get_bool(
+        DATA_CONTAINER_HANDLE dataHandle,
+        const SAP_UC *name,
+        RFC_BOOL *value,
+        RFC_ERROR_INFO *errorInfo
+    ) {
+        return RfcGetBool(dataHandle, name, value, errorInfo);
+    }
+    static inline RFC_RC pyrfc_set_bool(
+        DATA_CONTAINER_HANDLE dataHandle,
+        const SAP_UC *name,
+        const RFC_BOOL value,
+        RFC_ERROR_INFO *errorInfo
+    ) {
+        return RfcSetBool(dataHandle, name, value, errorInfo);
+    }
+    #else
+    typedef int RFC_BOOL;
+    static const RFCTYPE PYRFC_RFCTYPE_BOOL = (RFCTYPE)(RFCTYPE_GENERIC_BOX + 1);
+    static inline void pyrfc_fill_ascii_sapuc(SAP_UC *dest, const char *src, unsigned max_len) {
+        unsigned i = 0;
+        while (src[i] != 0 && i + 1 < max_len) {
+            dest[i] = (SAP_UC)(unsigned char)src[i];
+            ++i;
+        }
+        dest[i] = 0;
+    }
+    static inline RFC_RC pyrfc_bool_not_supported(RFC_ERROR_INFO *errorInfo) {
+        if (errorInfo) {
+            memsetR(errorInfo, 0, sizeof(*errorInfo));
+            errorInfo->code = RFC_NOT_SUPPORTED;
+            errorInfo->group = EXTERNAL_RUNTIME_FAILURE;
+            pyrfc_fill_ascii_sapuc(errorInfo->key, "RFC_NOT_SUPPORTED", 128);
+            pyrfc_fill_ascii_sapuc(
+                errorInfo->message,
+                "RFCTYPE_BOOL requires SAP NW RFC SDK with ABAP bool support",
+                512
+            );
+        }
+        return RFC_NOT_SUPPORTED;
+    }
+    static inline RFC_RC pyrfc_get_bool(
+        DATA_CONTAINER_HANDLE,
+        const SAP_UC *,
+        RFC_BOOL *,
+        RFC_ERROR_INFO *errorInfo
+    ) {
+        return pyrfc_bool_not_supported(errorInfo);
+    }
+    static inline RFC_RC pyrfc_set_bool(
+        DATA_CONTAINER_HANDLE,
+        const SAP_UC *,
+        const RFC_BOOL,
+        RFC_ERROR_INFO *errorInfo
+    ) {
+        return pyrfc_bool_not_supported(errorInfo);
+    }
+    #endif
+    """
+    ctypedef int RFC_BOOL
+    const RFCTYPE PYRFC_RFCTYPE_BOOL
+    RFC_RC pyrfc_get_bool(DATA_CONTAINER_HANDLE dataHandle, const SAP_UC *name, RFC_BOOL *value, RFC_ERROR_INFO *errorInfo)
+    RFC_RC pyrfc_set_bool(DATA_CONTAINER_HANDLE dataHandle, const SAP_UC *name, RFC_BOOL value, RFC_ERROR_INFO *errorInfo)

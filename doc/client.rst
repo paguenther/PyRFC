@@ -397,6 +397,7 @@ Type Category     ABAP       Meaning                                    RFC     
 numeric           I          Integer (whole number)                     INT         int            Internal 1 and 2 byte integers (INT1, INT2) are also mapped to int
 numeric           F          Floating point number                      FLOAT       float
 numeric           P          Packed number / BCD number                 BCD         Decimal
+boolean           B          Boolean value (true / false)               BOOL        bool
 character         C          Text field (alphanumeric characters)       CHAR        unicode
 character         D          Date field (Format: YYYYMMDD)              DATE        datetime.date  or string -> config['dtime']
 character         T          Time field (Format: HHMMSS)                TIME        datetime.time  or string -> config['dtime']
