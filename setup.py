@@ -33,6 +33,12 @@ if not SAPNWRFC_HOME:
         "This variable shall point to the root directory of the SAP NWRFC Library."
     )
 
+SAPNWRFC_HEADER = os.path.join(SAPNWRFC_HOME, "include", "sapnwrfc.h")
+HAS_RFCTYPE_BOOL = False
+if os.path.isfile(SAPNWRFC_HEADER):
+    with open(SAPNWRFC_HEADER, encoding="utf-8", errors="ignore") as header_file:
+        HAS_RFCTYPE_BOOL = "RFCTYPE_BOOL" in header_file.read()
+
 
 # Build options for supported wheels
 if sys.platform.startswith("linux"):
@@ -174,6 +180,9 @@ elif sys.platform.startswith("darwin"):
     ]
 else:
     sys.exit(f"Platform not supported: {sys.platform}.")
+
+if HAS_RFCTYPE_BOOL:
+    MACROS.append(("PYRFC_SDK_HAS_BOOL", "1"))
 
 
 PYRFC_EXT = Extension(
