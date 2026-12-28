@@ -1,8 +1,17 @@
-## Deprecation Notice
+## About This Fork
 
-This public repository is no longer maintained. Please see [this issue](https://github.com/SAP/PyRFC/issues/372) for details.
+[![CI](https://github.com/paguenther/PyRFC/actions/workflows/ci.yml/badge.svg)](https://github.com/paguenther/PyRFC/actions/workflows/ci.yml)
 
-![](https://img.shields.io/badge/STATUS-NOT%20CURRENTLY%20MAINTAINED-red.svg?longCache=true&style=flat)
+This repository is a personal fork of the archived [`SAP-archive/PyRFC`](https://github.com/SAP-archive/PyRFC) project and is **not** affiliated with, endorsed by, or officially supported by SAP SE.
+
+- **Maintenance scope**: Maintained **as-is** on a best-effort basis for targeted bug fixes and newer SAP NetWeaver RFC SDK capabilities (such as native ABAP Bool type `B` / `RFCTYPE_BOOL`). Full project maintenance, pre-built binary wheels, and PyPI releases are **not** planned.
+- **Contributions**: Focused pull requests (bug fixes or small enhancements with tests) are welcome and reviewed on a best-effort basis; see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Install from source** (requires a local SAP NW RFC SDK installation pointed to by `SAPNWRFC_HOME`):
+
+  ```shell
+  export SAPNWRFC_HOME=/path/to/nwrfcsdk
+  pip install git+https://github.com/paguenther/PyRFC.git
+  ```
 
 ---
 
@@ -15,8 +24,6 @@ Asynchronous, non-blocking [SAP NetWeaver RFC SDK](https://support.sap.com/en/pr
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/pyrfc)](https://pypi.org/project/pyrfc/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/charliermarsh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![PyPI - Downloads](https://img.shields.io/pypi/dm/pyrfc)](https://pypistats.org/packages/pyrfc)
-[![REUSE status](https://api.reuse.software/badge/github.com/SAP/PyRFC)](https://api.reuse.software/info/github.com/SAP/PyRFC)
-[![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/4349/badge)](https://bestpractices.coreinfrastructure.org/projects/4349)
 
 - [Features](#features)
 - [Supported platforms](#supported-platforms)
@@ -33,7 +40,6 @@ Asynchronous, non-blocking [SAP NetWeaver RFC SDK](https://support.sap.com/en/pr
 - [SPJ articles](#spj-articles)
 - [How to obtain support](#how-to-obtain-support)
 - [Contributing](#contributing)
-- [Code of Conduct](#code-of-conduct)
 
 ## Features
 
@@ -245,15 +251,13 @@ Highly recommended reading about RFC communication and SAP NW RFC Library, publi
 
 ## How to obtain support
 
-If you encounter an issue or have a feature request, you can create a [ticket](https://github.com/SAP/PyRFC/issues).
+This fork is provided **as-is** without official support or SLAs (upstream [`SAP-archive/PyRFC`](https://github.com/SAP-archive/PyRFC) is archived; see [SAP/PyRFC#372](https://github.com/SAP-archive/PyRFC/issues/372)).
 
-Check out the [SAP Community](https://community.sap.com/) (search for "pyrfc") and stackoverflow (use the tag [pyrfc](https://stackoverflow.com/questions/tagged/pyrfc)), to discuss code-related problems and questions.
+- For bugs or small enhancement ideas specific to this fork, you can open an [issue](https://github.com/paguenther/PyRFC/issues) (handled on a best-effort basis).
+- For general questions about `pyrfc` and RFC programming, check the [SAP Community](https://community.sap.com/) (search for "pyrfc") and Stack Overflow (tag [`pyrfc`](https://stackoverflow.com/questions/tagged/pyrfc)).
+- Security vulnerabilities in this fork can be reported privately via GitHub's [Security Advisories](https://github.com/paguenther/PyRFC/security/advisories/new) tab.
 
 ## Contributing
 
-We appreciate contributions from the community to **PyRFC**!
-See [CONTRIBUTING.md](CONTRIBUTING.md) for more details on our philosophy around extending this module.
-
-## Code of Conduct
-
-See [Code of Conduct](./CODE_OF_CONDUCT.md)
+Focused pull requests (bug fixes and small improvements with tests) are welcome on a best-effort review basis!
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local testing and submission details.
