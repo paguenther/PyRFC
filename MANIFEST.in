@@ -1,2 +1,3 @@
 recursive-exclude tests *
 include src/pyrfc/csapnwrfc.pxd
+include src/pyrfc/*.pyx
