@@ -32,10 +32,9 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-bug-tracker = "https://github.com/wntrblm/nox/issues"
 documentation = "http://sap.github.io/PyRFC"
-homepage = "https://github.com/SAP/PyRFC"
-repository = "https://github.com/SAP/PyRFC.git"
+homepage = "https://github.com/paguenther/PyRFC"
+repository = "https://github.com/paguenther/PyRFC.git"
 
 [tool.cython-lint]
 max-line-length = 172
@@ -54,7 +53,7 @@ minversion = "7.4"
 testpaths =["tests"]
 
 [tool.ruff]
-preview = true
+preview = false
 respect-gitignore = true
 line-length = 88
 target-version = "py38"
@@ -84,6 +83,9 @@ max-complexity = 12
 
 [tool.ruff.lint.per-file-ignores]
 "src/pyrfc/__init__.py" = ["F401"]
+"examples/*.py" = ["ICN001", "RUF100"]
+"tests/*.py" = ["E721", "ICN001", "PLC0206"]
+"tests/test_server.py" = ["E501"]
 
 [tool.ruff.format]
 # same as Black
