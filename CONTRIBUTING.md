@@ -4,7 +4,7 @@ This repository is a personal, best-effort fork of [`SAP-archive/PyRFC`](https:/
 
 ## Scope & Expectations
 
-- **Focused changes**: Keep pull requests small, self-contained, and accompanied by tests where possible.
+- **Focused changes**: Keep pull requests small, self-contained, and accompanied by tests where possible. You can also open an [issue](https://github.com/paguenther/PyRFC/issues) to report a bug or discuss a small change beforehand.
 - **Best-effort review**: Reviews happen asynchronously without guaranteed response times. External pull requests require passing CI checks and maintainer approval before merging into `main`.
 - **No proprietary SDK files**: Never commit headers, shared libraries, traces, credentials, or internal hostnames from the SAP NetWeaver RFC SDK or SAP systems.
 

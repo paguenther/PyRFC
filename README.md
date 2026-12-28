@@ -256,7 +256,9 @@ Highly recommended reading about RFC communication and SAP NW RFC Library, publi
 
 This fork is provided **as-is** without official support or SLAs (upstream [`SAP-archive/PyRFC`](https://github.com/SAP-archive/PyRFC) is archived; see [SAP/PyRFC#372](https://github.com/SAP-archive/PyRFC/issues/372)).
 
-For general questions about `pyrfc` and RFC programming, check the [SAP Community](https://community.sap.com/) (search for "pyrfc") and Stack Overflow (tag [`pyrfc`](https://stackoverflow.com/questions/tagged/pyrfc)). Security vulnerabilities in this fork can be reported privately via GitHub's [Security Advisories](https://github.com/paguenther/PyRFC/security/advisories/new) tab.
+- For bugs or small enhancement ideas specific to this fork, you can open an [issue](https://github.com/paguenther/PyRFC/issues) (handled on a best-effort basis).
+- For general questions about `pyrfc` and RFC programming, check the [SAP Community](https://community.sap.com/) (search for "pyrfc") and Stack Overflow (tag [`pyrfc`](https://stackoverflow.com/questions/tagged/pyrfc)).
+- Security vulnerabilities in this fork can be reported privately via GitHub's [Security Advisories](https://github.com/paguenther/PyRFC/security/advisories/new) tab.
 
 ## Contributing
 

@@ -32,6 +32,7 @@ classifiers = [
 dependencies = []
 
 [project.urls]
+bug-tracker = "https://github.com/paguenther/PyRFC/issues"
 documentation = "http://sap.github.io/PyRFC"
 homepage = "https://github.com/paguenther/PyRFC"
 repository = "https://github.com/paguenther/PyRFC.git"
